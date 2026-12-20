@@ -1,4 +1,4 @@
-package com.margelo.nitro.medialivestream
+package com.margelo.nitro.nitromedialivestream
 
 import androidx.annotation.Keep
 import com.facebook.proguard.annotations.DoNotStrip

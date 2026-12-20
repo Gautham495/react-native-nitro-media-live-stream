@@ -19,6 +19,7 @@
 #include "JFunc_void.hpp"
 #include "JFunc_void_LivePublisherState.hpp"
 #include "JFunc_void_LivePublisherError.hpp"
+#include "JHybridMediaLiveStreamFactorySpec.hpp"
 #include "JHybridNitroMediaLiveStreamSpec.hpp"
 #include <NitroModules/DefaultConstructableObject.hpp>
 
@@ -48,6 +49,7 @@ void registerAllNatives() {
   margelo::nitro::nitromedialivestream::JFunc_void_cxx::registerNatives();
   margelo::nitro::nitromedialivestream::JFunc_void_LivePublisherState_cxx::registerNatives();
   margelo::nitro::nitromedialivestream::JFunc_void_LivePublisherError_cxx::registerNatives();
+  margelo::nitro::nitromedialivestream::JHybridMediaLiveStreamFactorySpec::CxxPart::registerNatives();
 
   // Register Nitro Hybrid Objects
   HybridObjectRegistry::registerHybridObjectConstructor(

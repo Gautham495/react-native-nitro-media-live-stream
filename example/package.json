@@ -1,6 +1,6 @@
 {
   "name": "react-native-nitro-media-live-stream-example",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
@@ -15,8 +15,11 @@
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "react-native": "0.88.0",
-    "react-native-nitro-modules": "^0.37.2",
-    "react-native-web": "~0.21.4"
+    "react-native-nitro-image": "0.15.2",
+    "react-native-nitro-modules": "^0.37.1",
+    "react-native-vision-camera": "5.2.5",
+    "react-native-web": "~0.21.4",
+    "react-native-nitro-vision-camera-anvil": "1.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

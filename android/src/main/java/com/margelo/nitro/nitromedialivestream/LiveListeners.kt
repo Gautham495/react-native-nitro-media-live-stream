@@ -1,4 +1,4 @@
-package com.margelo.nitro.medialivestream
+package com.margelo.nitro.nitromedialivestream
 
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicLong

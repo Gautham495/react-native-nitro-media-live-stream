@@ -1,4 +1,4 @@
-package com.margelo.nitro.medialivestream
+package com.margelo.nitro.nitromedialivestream
 
 import com.facebook.react.BaseReactPackage
 import com.facebook.react.bridge.NativeModule

@@ -92,4 +92,17 @@ android {
 dependencies {
   implementation "com.facebook.react:react-android"
   implementation project(":react-native-nitro-modules")
+
+  // The shared capture core: AnvilCaptureProvider and its StreamPack pipeline.
+  implementation project(":react-native-nitro-vision-camera-anvil")
+
+  // StreamPack core plus the RTMP and SRT endpoints. Same version as the Anvil package
+  // pins, because both libraries share one pipeline.
+  def streampack_version = "3.2.0"
+  implementation "io.github.thibaultbee.streampack:streampack-core:${streampack_version}"
+  implementation "io.github.thibaultbee.streampack:streampack-rtmp:${streampack_version}"
+  implementation "io.github.thibaultbee.streampack:streampack-srt:${streampack_version}"
+
+  // Same version StreamPack 3.2.0 is built against.
+  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2"
 }

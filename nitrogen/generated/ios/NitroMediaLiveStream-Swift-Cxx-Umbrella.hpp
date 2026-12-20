@@ -8,10 +8,16 @@
 #pragma once
 
 // Forward declarations of C++ defined types
+// Forward declaration of `HybridCameraOutputSpec` to properly resolve imports.
+namespace margelo::nitro::camera { class HybridCameraOutputSpec; }
 // Forward declaration of `HybridLivePublisherSpec` to properly resolve imports.
 namespace margelo::nitro::nitromedialivestream { class HybridLivePublisherSpec; }
+// Forward declaration of `HybridMediaLiveStreamFactorySpec` to properly resolve imports.
+namespace margelo::nitro::nitromedialivestream { class HybridMediaLiveStreamFactorySpec; }
 // Forward declaration of `LiveListenerSubscription` to properly resolve imports.
 namespace margelo::nitro::nitromedialivestream { struct LiveListenerSubscription; }
+// Forward declaration of `LivePublisherConfig` to properly resolve imports.
+namespace margelo::nitro::nitromedialivestream { struct LivePublisherConfig; }
 // Forward declaration of `LivePublisherError` to properly resolve imports.
 namespace margelo::nitro::nitromedialivestream { struct LivePublisherError; }
 // Forward declaration of `LivePublisherState` to properly resolve imports.
@@ -19,14 +25,18 @@ namespace margelo::nitro::nitromedialivestream { enum class LivePublisherState; 
 
 // Include C++ defined types
 #include "HybridLivePublisherSpec.hpp"
+#include "HybridMediaLiveStreamFactorySpec.hpp"
 #include "LiveListenerSubscription.hpp"
+#include "LivePublisherConfig.hpp"
 #include "LivePublisherError.hpp"
 #include "LivePublisherState.hpp"
 #include <NitroModules/Promise.hpp>
 #include <NitroModules/Result.hpp>
+#include <VisionCamera/HybridCameraOutputSpec.hpp>
 #include <exception>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 
 // C++ helpers for Swift
@@ -39,8 +49,12 @@ namespace margelo::nitro::nitromedialivestream { enum class LivePublisherState; 
 #include <NitroModules/DateToChronoDate.hpp>
 
 // Forward declarations of Swift defined types
+// Forward declaration of `HybridCameraOutputSpec_cxx` to properly resolve imports.
+namespace VisionCamera { class HybridCameraOutputSpec_cxx; }
 // Forward declaration of `HybridLivePublisherSpec_cxx` to properly resolve imports.
 namespace NitroMediaLiveStream { class HybridLivePublisherSpec_cxx; }
+// Forward declaration of `HybridMediaLiveStreamFactorySpec_cxx` to properly resolve imports.
+namespace NitroMediaLiveStream { class HybridMediaLiveStreamFactorySpec_cxx; }
 
 // Include Swift defined types
 #if __has_include("NitroMediaLiveStream-Swift.h")

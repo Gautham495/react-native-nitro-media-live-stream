@@ -9,8 +9,10 @@
 
 // Include C++ implementation defined types
 #include "HybridLivePublisherSpecSwift.hpp"
+#include "HybridMediaLiveStreamFactorySpecSwift.hpp"
 #include "NitroMediaLiveStream-Swift-Cxx-Umbrella.hpp"
 #include <NitroModules/NitroDefines.hpp>
+#include <VisionCamera/VisionCamera-Swift-Cxx-Bridge.hpp>
 
 namespace margelo::nitro::nitromedialivestream::bridge::swift {
 
@@ -68,6 +70,32 @@ namespace margelo::nitro::nitromedialivestream::bridge::swift {
     return [swiftClosure = std::move(swiftClosure)](const std::shared_ptr<HybridLivePublisherSpec>& result) mutable -> void {
       swiftClosure.call(result);
     };
+  }
+  
+  // pragma MARK: std::shared_ptr<margelo::nitro::camera::HybridCameraOutputSpec>
+  std::shared_ptr<margelo::nitro::camera::HybridCameraOutputSpec> create_std__shared_ptr_margelo__nitro__camera__HybridCameraOutputSpec_(void* NON_NULL swiftUnsafePointer) noexcept {
+    // Implemented in VisionCamera
+    return margelo::nitro::camera::bridge::swift::create_std__shared_ptr_HybridCameraOutputSpec_(swiftUnsafePointer);
+  }
+  void* NON_NULL get_std__shared_ptr_margelo__nitro__camera__HybridCameraOutputSpec_(std__shared_ptr_margelo__nitro__camera__HybridCameraOutputSpec_ cppType) {
+    // Implemented in VisionCamera
+    return margelo::nitro::camera::bridge::swift::get_std__shared_ptr_HybridCameraOutputSpec_(cppType);
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridMediaLiveStreamFactorySpec>
+  std::shared_ptr<HybridMediaLiveStreamFactorySpec> create_std__shared_ptr_HybridMediaLiveStreamFactorySpec_(void* NON_NULL swiftUnsafePointer) noexcept {
+    NitroMediaLiveStream::HybridMediaLiveStreamFactorySpec_cxx swiftPart = NitroMediaLiveStream::HybridMediaLiveStreamFactorySpec_cxx::fromUnsafe(swiftUnsafePointer);
+    return std::make_shared<margelo::nitro::nitromedialivestream::HybridMediaLiveStreamFactorySpecSwift>(swiftPart);
+  }
+  void* NON_NULL get_std__shared_ptr_HybridMediaLiveStreamFactorySpec_(std__shared_ptr_HybridMediaLiveStreamFactorySpec_ cppType) {
+    std::shared_ptr<margelo::nitro::nitromedialivestream::HybridMediaLiveStreamFactorySpecSwift> swiftWrapper = std::dynamic_pointer_cast<margelo::nitro::nitromedialivestream::HybridMediaLiveStreamFactorySpecSwift>(cppType);
+    #ifdef NITRO_DEBUG
+    if (swiftWrapper == nullptr) [[unlikely]] {
+      throw std::runtime_error("Class \"HybridMediaLiveStreamFactorySpec\" is not implemented in Swift!");
+    }
+    #endif
+    NitroMediaLiveStream::HybridMediaLiveStreamFactorySpec_cxx& swiftPart = swiftWrapper->getSwiftPart();
+    return swiftPart.toUnsafe();
   }
 
 } // namespace margelo::nitro::nitromedialivestream::bridge::swift

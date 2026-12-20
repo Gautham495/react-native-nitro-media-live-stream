@@ -34,8 +34,10 @@ target_sources(
   ../nitrogen/generated/android/nitromedialivestreamOnLoad.cpp
   # Shared Nitrogen C++ sources
   ../nitrogen/generated/shared/c++/HybridLivePublisherSpec.cpp
+  ../nitrogen/generated/shared/c++/HybridMediaLiveStreamFactorySpec.cpp
   # Android-specific Nitrogen C++ sources
   ../nitrogen/generated/android/c++/JHybridLivePublisherSpec.cpp
+  ../nitrogen/generated/android/c++/JHybridMediaLiveStreamFactorySpec.cpp
 )
 
 # From node_modules/react-native/ReactAndroid/cmake-utils/folly-flags.cmake

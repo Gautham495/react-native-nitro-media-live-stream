@@ -8,8 +8,12 @@
 #pragma once
 
 // Forward declarations of C++ defined types
+// Forward declaration of `HybridCameraOutputSpec` to properly resolve imports.
+namespace margelo::nitro::camera { class HybridCameraOutputSpec; }
 // Forward declaration of `HybridLivePublisherSpec` to properly resolve imports.
 namespace margelo::nitro::nitromedialivestream { class HybridLivePublisherSpec; }
+// Forward declaration of `HybridMediaLiveStreamFactorySpec` to properly resolve imports.
+namespace margelo::nitro::nitromedialivestream { class HybridMediaLiveStreamFactorySpec; }
 // Forward declaration of `LiveListenerSubscription` to properly resolve imports.
 namespace margelo::nitro::nitromedialivestream { struct LiveListenerSubscription; }
 // Forward declaration of `LivePublisherError` to properly resolve imports.
@@ -18,20 +22,27 @@ namespace margelo::nitro::nitromedialivestream { struct LivePublisherError; }
 namespace margelo::nitro::nitromedialivestream { enum class LivePublisherState; }
 
 // Forward declarations of Swift defined types
+// Forward declaration of `HybridCameraOutputSpec_cxx` to properly resolve imports.
+namespace VisionCamera { class HybridCameraOutputSpec_cxx; }
 // Forward declaration of `HybridLivePublisherSpec_cxx` to properly resolve imports.
 namespace NitroMediaLiveStream { class HybridLivePublisherSpec_cxx; }
+// Forward declaration of `HybridMediaLiveStreamFactorySpec_cxx` to properly resolve imports.
+namespace NitroMediaLiveStream { class HybridMediaLiveStreamFactorySpec_cxx; }
 
 // Include C++ defined types
 #include "HybridLivePublisherSpec.hpp"
+#include "HybridMediaLiveStreamFactorySpec.hpp"
 #include "LiveListenerSubscription.hpp"
 #include "LivePublisherError.hpp"
 #include "LivePublisherState.hpp"
 #include <NitroModules/Promise.hpp>
 #include <NitroModules/PromiseHolder.hpp>
 #include <NitroModules/Result.hpp>
+#include <VisionCamera/HybridCameraOutputSpec.hpp>
 #include <exception>
 #include <functional>
 #include <memory>
+#include <optional>
 #include <string>
 
 /**
@@ -202,6 +213,69 @@ namespace margelo::nitro::nitromedialivestream::bridge::swift {
   Func_void_std__shared_ptr_HybridLivePublisherSpec_ create_Func_void_std__shared_ptr_HybridLivePublisherSpec_(void* NON_NULL swiftClosureWrapper) noexcept;
   inline Func_void_std__shared_ptr_HybridLivePublisherSpec__Wrapper wrap_Func_void_std__shared_ptr_HybridLivePublisherSpec_(Func_void_std__shared_ptr_HybridLivePublisherSpec_ value) noexcept {
     return Func_void_std__shared_ptr_HybridLivePublisherSpec__Wrapper(std::move(value));
+  }
+  
+  // pragma MARK: std::shared_ptr<margelo::nitro::camera::HybridCameraOutputSpec>
+  /**
+   * Specialized version of `std::shared_ptr<margelo::nitro::camera::HybridCameraOutputSpec>`.
+   */
+  using std__shared_ptr_margelo__nitro__camera__HybridCameraOutputSpec_ = std::shared_ptr<margelo::nitro::camera::HybridCameraOutputSpec>;
+  std::shared_ptr<margelo::nitro::camera::HybridCameraOutputSpec> create_std__shared_ptr_margelo__nitro__camera__HybridCameraOutputSpec_(void* NON_NULL swiftUnsafePointer) noexcept;
+  void* NON_NULL get_std__shared_ptr_margelo__nitro__camera__HybridCameraOutputSpec_(std__shared_ptr_margelo__nitro__camera__HybridCameraOutputSpec_ cppType);
+  
+  // pragma MARK: std::weak_ptr<margelo::nitro::camera::HybridCameraOutputSpec>
+  using std__weak_ptr_margelo__nitro__camera__HybridCameraOutputSpec_ = std::weak_ptr<margelo::nitro::camera::HybridCameraOutputSpec>;
+  inline std__weak_ptr_margelo__nitro__camera__HybridCameraOutputSpec_ weakify_std__shared_ptr_margelo__nitro__camera__HybridCameraOutputSpec_(const std::shared_ptr<margelo::nitro::camera::HybridCameraOutputSpec>& strong) noexcept { return strong; }
+  
+  // pragma MARK: std::optional<std::string>
+  /**
+   * Specialized version of `std::optional<std::string>`.
+   */
+  using std__optional_std__string_ = std::optional<std::string>;
+  inline std::optional<std::string> create_std__optional_std__string_(const std::string& value) noexcept {
+    return std::optional<std::string>(value);
+  }
+  inline bool has_value_std__optional_std__string_(const std::optional<std::string>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline std::string get_std__optional_std__string_(const std::optional<std::string>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::optional<double>
+  /**
+   * Specialized version of `std::optional<double>`.
+   */
+  using std__optional_double_ = std::optional<double>;
+  inline std::optional<double> create_std__optional_double_(const double& value) noexcept {
+    return std::optional<double>(value);
+  }
+  inline bool has_value_std__optional_double_(const std::optional<double>& optional) noexcept {
+    return optional.has_value();
+  }
+  inline double get_std__optional_double_(const std::optional<double>& optional) noexcept {
+    return optional.value();
+  }
+  
+  // pragma MARK: std::shared_ptr<HybridMediaLiveStreamFactorySpec>
+  /**
+   * Specialized version of `std::shared_ptr<HybridMediaLiveStreamFactorySpec>`.
+   */
+  using std__shared_ptr_HybridMediaLiveStreamFactorySpec_ = std::shared_ptr<HybridMediaLiveStreamFactorySpec>;
+  std::shared_ptr<HybridMediaLiveStreamFactorySpec> create_std__shared_ptr_HybridMediaLiveStreamFactorySpec_(void* NON_NULL swiftUnsafePointer) noexcept;
+  void* NON_NULL get_std__shared_ptr_HybridMediaLiveStreamFactorySpec_(std__shared_ptr_HybridMediaLiveStreamFactorySpec_ cppType);
+  
+  // pragma MARK: std::weak_ptr<HybridMediaLiveStreamFactorySpec>
+  using std__weak_ptr_HybridMediaLiveStreamFactorySpec_ = std::weak_ptr<HybridMediaLiveStreamFactorySpec>;
+  inline std__weak_ptr_HybridMediaLiveStreamFactorySpec_ weakify_std__shared_ptr_HybridMediaLiveStreamFactorySpec_(const std::shared_ptr<HybridMediaLiveStreamFactorySpec>& strong) noexcept { return strong; }
+  
+  // pragma MARK: Result<std::shared_ptr<Promise<std::shared_ptr<HybridLivePublisherSpec>>>>
+  using Result_std__shared_ptr_Promise_std__shared_ptr_HybridLivePublisherSpec____ = Result<std::shared_ptr<Promise<std::shared_ptr<HybridLivePublisherSpec>>>>;
+  inline Result_std__shared_ptr_Promise_std__shared_ptr_HybridLivePublisherSpec____ create_Result_std__shared_ptr_Promise_std__shared_ptr_HybridLivePublisherSpec____(const std::shared_ptr<Promise<std::shared_ptr<HybridLivePublisherSpec>>>& value) noexcept {
+    return Result<std::shared_ptr<Promise<std::shared_ptr<HybridLivePublisherSpec>>>>::withValue(value);
+  }
+  inline Result_std__shared_ptr_Promise_std__shared_ptr_HybridLivePublisherSpec____ create_Result_std__shared_ptr_Promise_std__shared_ptr_HybridLivePublisherSpec____(const std::exception_ptr& error) noexcept {
+    return Result<std::shared_ptr<Promise<std::shared_ptr<HybridLivePublisherSpec>>>>::withError(error);
   }
 
 } // namespace margelo::nitro::nitromedialivestream::bridge::swift

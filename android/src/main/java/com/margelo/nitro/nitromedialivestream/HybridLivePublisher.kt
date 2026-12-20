@@ -1,15 +1,15 @@
-package com.margelo.nitro.medialivestream
+package com.margelo.nitro.nitromedialivestream
 
 import android.net.Uri
 import androidx.annotation.Keep
 import com.facebook.proguard.annotations.DoNotStrip
 import com.margelo.nitro.core.Promise
-import com.margelo.nitro.visioncameraanvil.capture.AnvilCaptureProvider
+import com.margelo.nitro.nitrovisioncameraanvil.capture.AnvilCaptureProvider
 import io.github.thibaultbee.streampack.core.configuration.mediadescriptor.UriMediaDescriptor
+import io.github.thibaultbee.streampack.core.interfaces.startStream
 import io.github.thibaultbee.streampack.core.elements.encoders.AudioCodecConfig
 import io.github.thibaultbee.streampack.core.elements.encoders.VideoCodecConfig
 import io.github.thibaultbee.streampack.core.pipelines.outputs.encoding.IConfigurableAudioVideoEncodingPipelineOutput
-import io.github.thibaultbee.streampack.core.utils.InternalStreamPackApi
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,7 +30,6 @@ import kotlinx.coroutines.sync.withLock
  */
 @Keep
 @DoNotStrip
-@OptIn(InternalStreamPackApi::class)
 class HybridLivePublisher internal constructor(
   private val provider: AnvilCaptureProvider,
   private val config: LivePublisherConfig,
