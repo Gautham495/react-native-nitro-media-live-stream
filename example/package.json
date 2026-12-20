@@ -17,9 +17,9 @@
     "react-native": "0.88.0",
     "react-native-nitro-image": "0.15.2",
     "react-native-nitro-modules": "^0.37.1",
+    "react-native-nitro-vision-camera-anvil": "1.0.1",
     "react-native-vision-camera": "5.2.5",
-    "react-native-web": "~0.21.4",
-    "react-native-nitro-vision-camera-anvil": "1.0.1"
+    "react-native-web": "~0.21.4"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

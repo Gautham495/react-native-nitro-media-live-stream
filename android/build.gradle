@@ -91,7 +91,12 @@ android {
 
 dependencies {
   implementation "com.facebook.react:react-android"
+
+  // Nitro core (Promise, HybridObject).
   implementation project(":react-native-nitro-modules")
+
+  // Vision Camera, for HybridCameraOutputSpec.
+  implementation project(":react-native-vision-camera")
 
   // The shared capture core: AnvilCaptureProvider and its StreamPack pipeline.
   implementation project(":react-native-nitro-vision-camera-anvil")

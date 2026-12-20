@@ -1,41 +1,45 @@
+<a href="https://gauthamvijay.com">
+  <picture>
+    <img alt="react-native-nitro-media-live-stream" src="./docs/img/banner.png" />
+  </picture>
+</a>
+
 # react-native-nitro-media-live-stream
 
-RTMP and SRT live streaming from a [react-native-vision-camera](https://github.com/mrousavy/react-native-vision-camera) v5 camera.
+**React Native Nitro Module** for **RTMP and SRT live streaming** from a [react-native-vision-camera](https://github.com/mrousavy/react-native-vision-camera) v5 camera — a publisher you attach to the camera output of [react-native-nitro-vision-camera-anvil](https://github.com/Gautham495/react-native-nitro-vision-camera-anvil), so one camera can record crash-safe HLS to disk and push a live stream at the same time.
 
-It does not capture anything itself. It attaches a publisher to the camera output of
-[react-native-nitro-vision-camera-anvil](https://github.com/Gautham495/react-native-nitro-vision-camera-anvil),
-which is the shared capture core: one camera, one microphone, and any number of
-consumers. Anvil's recorder is one consumer (HLS segments on disk, crash recovery).
-This library adds another (a live connection). They run together or alone.
+---
 
-> **Status: not compiled yet.** The native code was written against the sources of
-> HaishinKit 2.3.3, StreamPack 3.2.1, Vision Camera 5.2.5 and Nitro Modules 0.37.2. It
-> has not been built or run. See [Testing checklist](#testing-checklist).
+> [!WARNING]
+>
+> **Beta.** This library is new. It needs more testing across devices, streaming servers and network conditions before a stable release, so expect rough edges and please report what you find.
 
-## How it works
+> [!NOTE]
+>
+> - This library captures nothing itself. The Anvil output is the shared capture core: one camera, one microphone, any number of consumers. Anvil's recorder is one consumer (HLS segments on disk, crash recovery). This library adds another (a live connection). They run together or alone.
+> - It does **not** implement a protocol or an encoder. iOS uses [HaishinKit](https://github.com/HaishinKit/HaishinKit.swift) (`RTMPStream` / `SRTStream`). Android uses [StreamPack](https://github.com/ThibaultBee/StreamPack)'s RTMP and SRT endpoints.
+> - The live stream has its own encoder on both platforms. Its bit rate is independent of the recording, and stopping one does not touch the other.
+>
+> **What you get out of the box:**
+>
+> - `MediaLiveStream.createPublisher(output, { url, streamKey, videoBitRate, audioBitRate })`
+> - `rtmp://`, `rtmps://` and `srt://`
+> - `idle → connecting → live → failed` state with listeners
+> - Recording and streaming from the same camera at once
+>
+> **What this library does NOT do** (by design):
+>
+> - **No recording and no recovery.** That is the Anvil package.
+> - **No automatic reconnect.** On `failed`, call `start()` again with your own policy.
+> - **No adaptive bit rate.**
+> - **No playback or ingest server.**
 
-|         | Capture (from the Anvil output)                   | Encode and send                                                                                 |
-| ------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| iOS     | Camera frames and microphone buffers on one clock | [HaishinKit](https://github.com/HaishinKit/HaishinKit.swift) 2.3.3 (`RTMPStream` / `SRTStream`) |
-| Android | The output's StreamPack pipeline                  | A second StreamPack encoding output with the RTMP or SRT endpoint                               |
+---
 
-The live stream has its own encoder on both platforms. Its bit rate is independent of
-the recording, and stopping one does not touch the other.
+## 📦 Installation
 
-## Requirements
-
-- Everything `react-native-nitro-vision-camera-anvil` requires
-- React Native 0.75 or newer (for `spm_dependency` in the podspec)
-- iOS: HaishinKit 2.x ships only as a Swift package. React Native's Swift-package
-  support for pods requires **`use_frameworks! :linkage => :dynamic`** in your Podfile.
-  Whether Vision Camera and Nitro build cleanly as dynamic frameworks in your app is
-  the first thing to check.
-- Android: `INTERNET` permission (declared by this library)
-
-## Installation
-
-```sh
-yarn add react-native-nitro-media-live-stream react-native-nitro-vision-camera-anvil react-native-vision-camera react-native-nitro-modules
+```bash
+yarn add react-native-nitro-media-live-stream react-native-nitro-vision-camera-anvil react-native-vision-camera react-native-nitro-image react-native-nitro-modules
 ```
 
 `ios/Podfile`:
@@ -44,11 +48,33 @@ yarn add react-native-nitro-media-live-stream react-native-nitro-vision-camera-a
 use_frameworks! :linkage => :dynamic
 ```
 
-```sh
+```bash
 cd ios && pod install
 ```
 
-## Usage
+> [!IMPORTANT]
+>
+> - **iOS**: in beta 🧪
+>   - HaishinKit 2.x ships only as a Swift package. The podspec pulls it in with React Native's `spm_dependency`, which requires **`use_frameworks! :linkage => :dynamic`** in your Podfile. Whether Vision Camera, Nitro and Anvil all build as dynamic frameworks in your app is the first thing to check.
+>   - iOS 15.1+
+> - **Android**: in beta 🧪
+>   - A second StreamPack encoding output on the Anvil pipeline, with the RTMP or SRT endpoint
+>   - `INTERNET` permission is declared by this library and merged automatically
+>   - Android 7.0+ (API 24+)
+> - React Native 0.75+ with the New Architecture, plus everything the Anvil package requires.
+
+---
+
+## 🧠 Overview
+
+|         | Capture (from the Anvil output)                   | Encode and send                                                   |
+| ------- | ------------------------------------------------- | ----------------------------------------------------------------- |
+| iOS     | Camera frames and microphone buffers on one clock | HaishinKit 2.3.3 (`RTMPStream` / `SRTStream`)                     |
+| Android | The output's StreamPack pipeline                  | A second StreamPack encoding output with the RTMP or SRT endpoint |
+
+---
+
+## ⚙️ Basic Usage
 
 ```tsx
 import { useMemo } from 'react';
@@ -76,8 +102,8 @@ function Screen() {
     });
     publisher.addStateListener((state) => console.log('live state', state));
     publisher.addErrorListener((error) => console.warn(error.message));
-    await publisher.start();
-    // later
+    await publisher.start(); // resolves when the server accepted the stream
+    // ...
     await publisher.stop();
   }
 
@@ -94,68 +120,109 @@ function Screen() {
 
 SRT: `url: 'srt://host:9998?streamid=...'`, no `streamKey`.
 
-Recording at the same time is just `VisionCameraAnvil.createRecorder(output, ...)` on
-the same output.
+### Recording at the same time
 
-## API
+```ts
+const recorder = await VisionCameraAnvil.createRecorder(output, recorderConfig);
+await recorder.start();
+```
+
+Same output, nothing else to wire.
+
+---
+
+## 🧾 API
 
 ### `MediaLiveStream.createPublisher(output, config)`
 
-| Config field   | Default |                                                                     |
-| -------------- | ------- | ------------------------------------------------------------------- |
-| `url`          |         | `rtmp://`, `rtmps://` or `srt://`                                   |
-| `streamKey`    |         | RTMP only. Without it, the last path component of `url` is the key. |
-| `videoBitRate` | 2500000 |                                                                     |
-| `audioBitRate` | 128000  |                                                                     |
+| Config field   | Default |                                                                    |
+| -------------- | ------- | ------------------------------------------------------------------ |
+| `url`          |         | `rtmp://`, `rtmps://` or `srt://`                                  |
+| `streamKey`    |         | RTMP only. Without it, the last path component of `url` is the key |
+| `videoBitRate` | 2500000 |                                                                    |
+| `audioBitRate` | 128000  |                                                                    |
 
 Resolution, frame rate and audio on/off come from the Anvil output.
 
-### Publisher
+## 📡 Events
 
-- `state`: `idle`, `connecting`, `live`, `failed`
-- `start()`: resolves when the server accepted the stream
-- `stop()`
-- `addStateListener`, `addErrorListener`
+| Member             |                                              |
+| ------------------ | -------------------------------------------- |
+| `state`            | `idle`, `connecting`, `live`, `failed`       |
+| `start()`          | Resolves when the server accepted the stream |
+| `stop()`           |                                              |
+| `addStateListener` | Every state change                           |
+| `addErrorListener` | Connection or pipeline failure               |
 
-There is no automatic reconnect. On `failed`, call `start()` again.
+---
 
-## Platform notes
+## 🔐 Permissions
+
+Camera and microphone are declared by your app, as for Vision Camera. On Android this library adds `android.permission.INTERNET`.
+
+---
+
+## 🧱 Platform notes
 
 **iOS**
 
-- The live stream is always H.264 (High profile), whatever codec the Anvil output
-  records with.
-- When the network is slow, waiting buffers are dropped oldest first (at most 120 are
-  queued), so the stream stays live instead of falling behind.
-- A lost RTMP connection is detected from HaishinKit's connection status. HaishinKit's
-  SRT connection has no status stream, so a lost SRT connection is not detected; the
-  state stays `live`.
+- The live stream is always H.264 (High profile), whatever codec the Anvil output records with.
+- When the network is slow, waiting buffers are dropped oldest first (at most 120 are queued), so the stream stays live instead of falling behind.
+- A lost RTMP connection is detected from HaishinKit's connection status. A lost SRT connection is not detected; the state stays `live`.
 
 **Android**
 
-- The live output uses the same resolution, frame rate and codec as the Anvil output.
-  StreamPack cannot change the source configuration while another output is encoding,
-  so only the bit rate differs.
+- The live output uses the same resolution, frame rate and codec as the Anvil output; only the bit rate differs.
 - A lost connection is detected from the output's error flow.
-- No adaptive bit rate is configured. StreamPack has bit rate regulators for SRT; they
-  are not wired up here.
 
-## Testing checklist
+---
 
-Nothing below has been verified on a device.
+## 🧩 Supported Platforms
 
-1. iOS: `pod install` with dynamic frameworks. Confirm HaishinKit resolves and that
-   Vision Camera, Nitro and Anvil still build.
-2. `yarn nitrogen`, build both platforms. Expect compile errors to fix.
-3. Publish RTMP to a local server (`ffplay -listen 1 -i rtmp://0.0.0.0:1935/s/key`) and
-   SRT (`ffplay 'srt://0.0.0.0:9998?mode=listener'`). Check picture, sound and sync.
-4. Record with Anvil and publish at the same time. Stop each independently.
-5. Start the publisher while a recording is already running, on Android in particular
-   (a second output joins a pipeline that is streaming).
-6. Kill the server mid-stream. Expect `failed` and an error event (not for SRT on iOS).
-7. Background the app while live.
-8. Front camera and landscape: check orientation on the receiving side.
+| Platform             | Status                 |
+| -------------------- | ---------------------- |
+| **iOS**              | 🧪 Beta                |
+| **Android**          | 🧪 Beta                |
+| **iOS Simulator**    | ❌ No camera           |
+| **Android Emulator** | ⚠️ Virtual camera only |
 
-## License
+---
 
-MIT
+## 🔧 Building the library
+
+```sh
+yarn install
+yarn nitrogen        # generates nitrogen/generated from src/specs/*.nitro.ts
+yarn typecheck
+```
+
+`nitrogen/generated/` must be committed and shipped in the npm package.
+
+This library takes Vision Camera's `CameraOutput` in its Nitro spec and uses Anvil's native classes. That needs:
+
+1. **`react-native-vision-camera` installed in the library root** (`devDependencies`). Without it Nitrogen fails with `The TypeScript type "CameraOutput" resolved to any`.
+2. **Gradle**: `project(":react-native-vision-camera")` and `project(":react-native-nitro-vision-camera-anvil")`, plus `streampack-core`, `streampack-rtmp` and `streampack-srt`.
+3. **CMake**: `find_package(react-native-vision-camera REQUIRED)` and link `react-native-vision-camera::VisionCamera`.
+4. **Podspec**: `s.dependency 'VisionCamera'`, `s.dependency 'NitroVisionCameraAnvil'` and the HaishinKit `spm_dependency`.
+
+The example app must depend on `react-native-nitro-vision-camera-anvil`, `react-native-vision-camera`, `react-native-nitro-image` and `react-native-nitro-modules` itself, so that autolinking creates those Gradle projects and pods.
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+- [Development Workflow](CONTRIBUTING.md#development-workflow)
+- [Sending a Pull Request](CONTRIBUTING.md#sending-a-pull-request)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+
+---
+
+## 🪪 License
+
+MIT © [**Gautham Vijayan**](https://gauthamvijay.com)
+
+---
+
+Made with ❤️ and [**Nitro Modules**](https://nitro.margelo.com)

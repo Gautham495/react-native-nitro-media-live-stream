@@ -16,7 +16,7 @@ class NitroMediaLiveStreamPackage : BaseReactPackage() {
 
   companion object {
     init {
-      NitroMediaLiveStreamOnLoad.initializeNative()
+      nitromedialivestreamOnLoad.initializeNative()
     }
   }
 }

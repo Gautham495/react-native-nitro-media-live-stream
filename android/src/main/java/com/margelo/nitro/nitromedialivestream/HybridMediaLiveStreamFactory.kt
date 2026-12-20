@@ -4,7 +4,7 @@ import androidx.annotation.Keep
 import com.facebook.proguard.annotations.DoNotStrip
 import com.margelo.nitro.camera.HybridCameraOutputSpec
 import com.margelo.nitro.core.Promise
-import com.margelo.nitro.visioncameraanvil.capture.AnvilCaptureProvider
+import com.margelo.nitro.nitrovisioncameraanvil.capture.AnvilCaptureProvider
 
 /** Autolinked root object, exported to JS as `MediaLiveStream`. */
 @Keep
