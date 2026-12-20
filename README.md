@@ -31,6 +31,7 @@
 >
 > - **No recording and no recovery.** That is the Anvil package.
 > - **No automatic reconnect.** On `failed`, call `start()` again with your own policy.
+> - **No connect timeout yet.** A wrong address stays at `connecting` until the operating system gives up; call `stop()` to leave sooner.
 > - **No adaptive bit rate.**
 > - **No playback or ingest server.**
 
@@ -56,6 +57,8 @@ cd ios && pod install
 >
 > - **iOS**: in beta 🧪
 >   - HaishinKit 2.x ships only as a Swift package. The podspec pulls it in with React Native's `spm_dependency`, which requires **`use_frameworks! :linkage => :dynamic`** in your Podfile. Whether Vision Camera, Nitro and Anvil all build as dynamic frameworks in your app is the first thing to check.
+>   - SRT needs OpenSSL, which comes as a prebuilt framework. The library embeds it in your app during `pod install` (`ios/live_spm_embed.rb`); there is no manual Xcode step.
+>   - Apps that use **static** frameworks (for example React Native Firebase in CocoaPods mode with `use_frameworks! :linkage => :static`) cannot install this library as it stands, because a Podfile has one linkage for the whole app. React Native Firebase's SPM mode uses dynamic linkage and is compatible.
 >   - iOS 15.1+
 > - **Android**: in beta 🧪
 >   - A second StreamPack encoding output on the Anvil pipeline, with the RTMP or SRT endpoint
@@ -128,6 +131,38 @@ await recorder.start();
 ```
 
 Same output, nothing else to wire.
+
+---
+
+## 🧪 Testing locally
+
+You need a server to publish to. [MediaMTX](https://github.com/bluenviron/mediamtx) accepts RTMP on port 1935 out of the box:
+
+```sh
+brew install mediamtx
+mediamtx
+```
+
+Use the address that reaches your computer from the device:
+
+| Where the app runs           | URL                                     |
+| ---------------------------- | --------------------------------------- |
+| Android emulator             | `rtmp://10.0.2.2:1935/live`             |
+| iOS Simulator                | `rtmp://127.0.0.1:1935/live`            |
+| Real phone on the same Wi-Fi | `rtmp://<your computer's IP>:1935/live` |
+
+On a Mac, `ipconfig getifaddr en0` prints the computer's IP. Use any stream key, for example `test`, then watch the stream:
+
+```sh
+ffplay rtmp://127.0.0.1:1935/live/test
+```
+
+MediaMTX also prints a line in its terminal when a publisher connects.
+
+- **Android emulator** has a virtual camera, so it can go `live`.
+- **iOS Simulator** has no camera, so there are no frames to send. Test iOS on a real device.
+- **Real iPhone on a local address:** iOS shows the Local Network permission prompt on the first attempt. Allow it and start again.
+- **Stuck at `connecting`?** Nothing is answering at that address. The example app's default URL is a placeholder; replace it with one from the table. There is no connect timeout yet, so the state stays `connecting` until the operating system gives up or you call `stop()`.
 
 ---
 

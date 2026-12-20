@@ -20,7 +20,6 @@
 #include "JFunc_void_LivePublisherState.hpp"
 #include "JFunc_void_LivePublisherError.hpp"
 #include "JHybridMediaLiveStreamFactorySpec.hpp"
-#include "JHybridNitroMediaLiveStreamSpec.hpp"
 #include <NitroModules/DefaultConstructableObject.hpp>
 
 namespace margelo::nitro::nitromedialivestream {
@@ -31,12 +30,12 @@ int initialize(JavaVM* vm) {
   });
 }
 
-struct JHybridNitroMediaLiveStreamSpecImpl: public jni::JavaClass<JHybridNitroMediaLiveStreamSpecImpl, JHybridNitroMediaLiveStreamSpec::JavaPart> {
-  static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitromedialivestream/NitroMediaLiveStream;";
-  static std::shared_ptr<JHybridNitroMediaLiveStreamSpec> create() {
-    static const auto constructorFn = javaClassStatic()->getConstructor<JHybridNitroMediaLiveStreamSpecImpl::javaobject()>();
-    jni::local_ref<JHybridNitroMediaLiveStreamSpec::JavaPart> javaPart = javaClassStatic()->newObject(constructorFn);
-    return javaPart->getJHybridNitroMediaLiveStreamSpec();
+struct JHybridMediaLiveStreamFactorySpecImpl: public jni::JavaClass<JHybridMediaLiveStreamFactorySpecImpl, JHybridMediaLiveStreamFactorySpec::JavaPart> {
+  static constexpr auto kJavaDescriptor = "Lcom/margelo/nitro/nitromedialivestream/HybridMediaLiveStreamFactory;";
+  static std::shared_ptr<JHybridMediaLiveStreamFactorySpec> create() {
+    static const auto constructorFn = javaClassStatic()->getConstructor<JHybridMediaLiveStreamFactorySpecImpl::javaobject()>();
+    jni::local_ref<JHybridMediaLiveStreamFactorySpec::JavaPart> javaPart = javaClassStatic()->newObject(constructorFn);
+    return javaPart->getJHybridMediaLiveStreamFactorySpec();
   }
 };
 
@@ -53,9 +52,9 @@ void registerAllNatives() {
 
   // Register Nitro Hybrid Objects
   HybridObjectRegistry::registerHybridObjectConstructor(
-    "NitroMediaLiveStream",
+    "MediaLiveStreamFactory",
     []() -> std::shared_ptr<HybridObject> {
-      return JHybridNitroMediaLiveStreamSpecImpl::create();
+      return JHybridMediaLiveStreamFactorySpecImpl::create();
     }
   );
 }

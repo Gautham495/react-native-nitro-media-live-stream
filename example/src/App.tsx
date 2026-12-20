@@ -1,5 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Button, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  Button,
+  Keyboard,
+  Platform,
+  Pressable,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 import { Camera, useCameraDevice } from 'react-native-vision-camera';
 import { VisionCameraAnvil } from 'react-native-nitro-vision-camera-anvil';
 import {
@@ -14,9 +24,18 @@ import {
  * 2. Show the camera through the Anvil output (the shared capture core).
  * 3. Publish it to an RTMP or SRT server.
  *
- * For a local test, run MediaMTX on your computer and publish to
- * `rtmp://<computer-ip>:1935/live` with the stream key `test`.
+ * RTMP / RTMPS: put the server URL in the first field and the stream key in the second.
+ * SRT: put the whole `srt://host:port?streamid=...&passphrase=...` URL in the first
+ * field and leave the stream key empty.
+ *
+ * The inputs sit at the top of the screen so the keyboard never covers them.
  */
+// Addresses that reach a server running on the development computer.
+const DEFAULT_URL = Platform.select({
+  android: 'rtmp://10.0.2.2:1935/live', // the emulator's alias for the host
+  default: 'rtmp://127.0.0.1:1935/live', // the iOS Simulator shares the host's network
+});
+
 export default function App() {
   const device = useCameraDevice('back');
   // The Anvil output owns the capture pipeline. Create it once.
@@ -32,7 +51,7 @@ export default function App() {
   );
 
   const [hasPermission, setHasPermission] = useState(false);
-  const [url, setUrl] = useState('rtmp://192.168.1.10:1935/live');
+  const [url, setUrl] = useState(DEFAULT_URL);
   const [streamKey, setStreamKey] = useState('test');
   const [state, setState] = useState<LivePublisherState>('idle');
   const [message, setMessage] = useState('');
@@ -52,14 +71,17 @@ export default function App() {
   }, []);
 
   async function goLive() {
+    Keyboard.dismiss();
     setMessage('');
     try {
       subscriptionsRef.current.forEach((subscription) => subscription.remove());
-      const isSrt = url.startsWith('srt://');
+      const target = url.trim();
+      const key = streamKey.trim();
+      const isSrt = target.startsWith('srt://');
       const publisher = await MediaLiveStream.createPublisher(output, {
-        url,
+        url: target,
         // SRT carries its stream id in the URL; only RTMP uses a stream key.
-        streamKey: isSrt || streamKey === '' ? undefined : streamKey,
+        streamKey: isSrt || key === '' ? undefined : key,
         videoBitRate: 2_500_000,
         audioBitRate: 128_000,
       });
@@ -76,6 +98,7 @@ export default function App() {
   }
 
   async function stop() {
+    Keyboard.dismiss();
     try {
       await publisherRef.current?.stop();
     } catch (error) {
@@ -100,12 +123,6 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <Camera
-        style={styles.camera}
-        device={device}
-        isActive={true}
-        outputs={[output]}
-      />
       <View style={styles.panel}>
         <TextInput
           style={styles.input}
@@ -114,7 +131,10 @@ export default function App() {
           editable={!busy}
           autoCapitalize="none"
           autoCorrect={false}
-          placeholder="rtmp://host:1935/app or srt://host:port?streamid=..."
+          keyboardType="url"
+          returnKeyType="next"
+          placeholder="rtmp(s)://host/app or srt://host:port?streamid=..."
+          placeholderTextColor="#888"
         />
         <TextInput
           style={styles.input}
@@ -123,24 +143,54 @@ export default function App() {
           editable={!busy}
           autoCapitalize="none"
           autoCorrect={false}
-          placeholder="Stream key (RTMP only)"
+          returnKeyType="done"
+          onSubmitEditing={Keyboard.dismiss}
+          placeholder="Stream key (RTMP only, leave empty for SRT)"
+          placeholderTextColor="#888"
         />
-        <Text>State: {state}</Text>
-        {message !== '' && <Text>{message}</Text>}
         <View style={styles.row}>
           <Button title="Go live" onPress={goLive} disabled={busy} />
           <Button title="Stop" onPress={stop} disabled={!busy} />
         </View>
+        <Text style={styles.text}>State: {state}</Text>
+        {message !== '' && (
+          <Text style={styles.text} numberOfLines={4}>
+            {message}
+          </Text>
+        )}
       </View>
+      {/* Tapping the camera closes the keyboard. */}
+      <Pressable style={styles.camera} onPress={Keyboard.dismiss}>
+        <Camera
+          style={StyleSheet.absoluteFill}
+          device={device}
+          isActive={true}
+          outputs={[output]}
+        />
+      </Pressable>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1 },
+  container: { flex: 1, backgroundColor: '#fff' },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   camera: { flex: 1 },
-  panel: { padding: 16, gap: 8 },
-  input: { borderWidth: 1, borderColor: '#999', borderRadius: 6, padding: 8 },
+  panel: {
+    // Clear the status bar / notch without an extra dependency.
+    paddingTop:
+      Platform.OS === 'ios' ? 60 : (StatusBar.currentHeight ?? 0) + 12,
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+    gap: 8,
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#999',
+    borderRadius: 6,
+    padding: 8,
+    color: '#000',
+  },
+  text: { color: '#000' },
   row: { flexDirection: 'row', justifyContent: 'space-around' },
 });

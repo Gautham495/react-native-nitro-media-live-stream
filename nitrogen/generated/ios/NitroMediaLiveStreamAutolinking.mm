@@ -10,7 +10,7 @@
 #import "NitroMediaLiveStream-Swift-Cxx-Umbrella.hpp"
 #import <type_traits>
 
-#include "HybridNitroMediaLiveStreamSpecSwift.hpp"
+#include "HybridMediaLiveStreamFactorySpecSwift.hpp"
 
 @interface NitroMediaLiveStreamAutolinking : NSObject
 @end
@@ -22,9 +22,9 @@
   using namespace margelo::nitro::nitromedialivestream;
 
   HybridObjectRegistry::registerHybridObjectConstructor(
-    "NitroMediaLiveStream",
+    "MediaLiveStreamFactory",
     []() -> std::shared_ptr<HybridObject> {
-      std::shared_ptr<HybridNitroMediaLiveStreamSpec> hybridObject = NitroMediaLiveStream::NitroMediaLiveStreamAutolinking::createNitroMediaLiveStream();
+      std::shared_ptr<HybridMediaLiveStreamFactorySpec> hybridObject = NitroMediaLiveStream::NitroMediaLiveStreamAutolinking::createMediaLiveStreamFactory();
       return hybridObject;
     }
   );

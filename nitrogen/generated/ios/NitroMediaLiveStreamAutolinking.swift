@@ -12,9 +12,9 @@ import NitroModules
 public final class NitroMediaLiveStreamAutolinking {
   public typealias bridge = margelo.nitro.nitromedialivestream.bridge.swift
 
-  public static func createNitroMediaLiveStream() -> bridge.std__shared_ptr_HybridNitroMediaLiveStreamSpec_ {
-    let hybridObject = NitroMediaLiveStream()
-    return { () -> bridge.std__shared_ptr_HybridNitroMediaLiveStreamSpec_ in
+  public static func createMediaLiveStreamFactory() -> bridge.std__shared_ptr_HybridMediaLiveStreamFactorySpec_ {
+    let hybridObject = HybridMediaLiveStreamFactory()
+    return { () -> bridge.std__shared_ptr_HybridMediaLiveStreamFactorySpec_ in
       let __cxxWrapped = hybridObject.getCxxWrapper()
       return __cxxWrapped.getCxxPart()
     }()

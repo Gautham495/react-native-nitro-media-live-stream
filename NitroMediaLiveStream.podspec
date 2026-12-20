@@ -2,6 +2,9 @@ require "json"
 
 package = JSON.parse(File.read(File.join(__dir__, "package.json")))
 
+# Embeds OpenSSL.framework (needed by HaishinKit's SRT module) in the app. See the file.
+require_relative 'ios/live_spm_embed'
+
 Pod::Spec.new do |s|
   s.name         = "NitroMediaLiveStream"
   s.version      = package["version"]
