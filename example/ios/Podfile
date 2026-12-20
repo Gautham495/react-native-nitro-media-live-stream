@@ -28,5 +28,22 @@ target 'NitroMediaLiveStreamExample' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # HaishinKit's SRT binary (libsrt) ships arm64 only. Without this, a simulator
+    # build that includes x86_64 fails to link with "Undefined symbols ... _srt_*".
+    # Real devices are unaffected.
+    installer.pods_project.targets.each do |target|
+      target.build_configurations.each do |build_configuration|
+        build_configuration.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'x86_64'
+      end
+    end
+    installer.aggregate_targets.each do |aggregate|
+      aggregate.user_project.native_targets.each do |target|
+        target.build_configurations.each do |build_configuration|
+          build_configuration.build_settings['EXCLUDED_ARCHS[sdk=iphonesimulator*]'] = 'x86_64'
+        end
+      end
+      aggregate.user_project.save
+    end
   end
 end

@@ -39,7 +39,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
-  - NitroMediaLiveStream (1.0.0):
+  - NitroMediaLiveStream (1.0.1):
     - hermes-engine
     - NitroModules
     - NitroVisionCameraAnvil
@@ -2162,7 +2162,7 @@ SPEC CHECKSUMS:
   glog: 3cf7cb46f743c4bc758ae3e6d9c15bd1b4cfd6d4
   hermes-engine: a1158910bb7e300b9e3d2f1e2d433f817ec1a4b5
   NitroImage: 5a5b6333fddfe47a005e935263f06ead7661ca2e
-  NitroMediaLiveStream: 05fadb67b120cf257c2401f0faff166f8dc3636e
+  NitroMediaLiveStream: a0198a8bcbbb5f3d41347f287db1893291a297e2
   NitroModules: 7bf29af7ff79c45abd39262df30a18b23dd5b04a
   NitroVisionCameraAnvil: 8b11639d3118da1d99f8e5fbe26dad7efdd0dbd8
   RCT-Folly: 82921e585c0400eda46fac1068297aa9dfb035e4
@@ -2246,6 +2246,6 @@ SPEC CHECKSUMS:
   VisionCamera: 24e02bcc4a628fac91083f91e90e69a03ec172c6
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
-PODFILE CHECKSUM: 5dd76a791ea9583e1b387d42ef047b8b360b5ff5
+PODFILE CHECKSUM: af91493b438e2e6d54b09da4cbb1f4976d8826a5
 
 COCOAPODS: 1.17.0
