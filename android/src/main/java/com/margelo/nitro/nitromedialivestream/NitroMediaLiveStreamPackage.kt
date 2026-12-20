@@ -1,22 +1,22 @@
-package com.margelo.nitro.nitromedialivestream
+package com.margelo.nitro.medialivestream
 
 import com.facebook.react.BaseReactPackage
 import com.facebook.react.bridge.NativeModule
 import com.facebook.react.bridge.ReactApplicationContext
 import com.facebook.react.module.model.ReactModuleInfoProvider
 
+/**
+ * Lets the React Native CLI autolink this library. Loading this class loads the native
+ * library, which registers the Nitro hybrid objects.
+ */
 class NitroMediaLiveStreamPackage : BaseReactPackage() {
-  override fun getModule(name: String, reactContext: ReactApplicationContext): NativeModule? {
-    return null
-  }
+  override fun getModule(name: String, reactContext: ReactApplicationContext): NativeModule? = null
 
-  override fun getReactModuleInfoProvider(): ReactModuleInfoProvider {
-    return ReactModuleInfoProvider { emptyMap() }
-  }
+  override fun getReactModuleInfoProvider(): ReactModuleInfoProvider = ReactModuleInfoProvider { HashMap() }
 
   companion object {
     init {
-      System.loadLibrary("nitromedialivestream")
+      NitroMediaLiveStreamOnLoad.initializeNative()
     }
   }
 }
