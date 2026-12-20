@@ -1,6 +1,6 @@
 {
   "name": "react-native-nitro-media-live-stream",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "RTMP and SRT live streaming for react-native-vision-camera, on the capture pipeline of react-native-nitro-vision-camera-anvil.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
