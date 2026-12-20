@@ -12,7 +12,7 @@
 
 > [!WARNING]
 >
-> **Beta.** This library is new. It needs more testing across devices, streaming servers and network conditions before a stable release, so expect rough edges and please report what you find.
+> **Beta.** RTMPS and SRT publishing both work on iOS and Android (tested against Cloudflare Stream). The library needs more testing across devices, streaming servers and network conditions before a stable release, so expect rough edges and please report what you find.
 
 > [!NOTE]
 >
@@ -134,35 +134,38 @@ Same output, nothing else to wire.
 
 ---
 
-## 🧪 Testing locally
+## 🧪 Testing with Cloudflare Stream
 
-You need a server to publish to. [MediaMTX](https://github.com/bluenviron/mediamtx) accepts RTMP on port 1935 out of the box:
+The quickest way to see a stream end to end is a Cloudflare Stream live input. It accepts both RTMPS and SRT, and the dashboard shows a live preview, so you need no local server and no player.
 
-```sh
-brew install mediamtx
-mediamtx
+1. In the Cloudflare dashboard, open **Images & Stream → Live inputs** and create a live input.
+2. Open it. Under **Start Broadcasting** you will find the connection details for each protocol.
+
+**RTMPS**
+
+| Field in the dashboard | Where it goes                                                             |
+| ---------------------- | ------------------------------------------------------------------------- |
+| RTMPS URL              | `url`, without the trailing slash: `rtmps://live.cloudflare.com:443/live` |
+| RTMPS Key              | `streamKey`                                                               |
+
+**SRT**
+
+Pass the whole SRT URL as `url` and leave `streamKey` out:
+
+```
+srt://live.cloudflare.com:778?passphrase=<passphrase>&streamid=<stream id>
 ```
 
-Use the address that reaches your computer from the device:
+3. Call `publisher.start()` (in the example app: fill in the fields and tap **Go live**). The state goes to `live` and the live input's page shows the preview a few seconds later.
 
-| Where the app runs           | URL                                     |
-| ---------------------------- | --------------------------------------- |
-| Android emulator             | `rtmp://10.0.2.2:1935/live`             |
-| iOS Simulator                | `rtmp://127.0.0.1:1935/live`            |
-| Real phone on the same Wi-Fi | `rtmp://<your computer's IP>:1935/live` |
+Notes:
 
-On a Mac, `ipconfig getifaddr en0` prints the computer's IP. Use any stream key, for example `test`, then watch the stream:
+- Use a real device or the Android emulator. The iOS Simulator has no camera, so there are no frames to send.
+- The key and the passphrase are credentials. Do not commit them, and regenerate them if they leak.
+- SRT uses UDP. If it stays at `connecting` on one network, try another before suspecting the app.
+- **Stuck at `connecting`?** Nothing is answering at that address. There is no connect timeout yet, so the state stays `connecting` until the operating system gives up or you call `stop()`.
 
-```sh
-ffplay rtmp://127.0.0.1:1935/live/test
-```
-
-MediaMTX also prints a line in its terminal when a publisher connects.
-
-- **Android emulator** has a virtual camera, so it can go `live`.
-- **iOS Simulator** has no camera, so there are no frames to send. Test iOS on a real device.
-- **Real iPhone on a local address:** iOS shows the Local Network permission prompt on the first attempt. Allow it and start again.
-- **Stuck at `connecting`?** Nothing is answering at that address. The example app's default URL is a placeholder; replace it with one from the table. There is no connect timeout yet, so the state stays `connecting` until the operating system gives up or you call `stop()`.
+Any other RTMP, RTMPS or SRT ingest (YouTube, Twitch, your own server) works the same way: its URL goes in `url` and its key in `streamKey`.
 
 ---
 

@@ -30,11 +30,10 @@ import {
  *
  * The inputs sit at the top of the screen so the keyboard never covers them.
  */
-// Addresses that reach a server running on the development computer.
-const DEFAULT_URL = Platform.select({
-  android: 'rtmp://10.0.2.2:1935/live', // the emulator's alias for the host
-  default: 'rtmp://127.0.0.1:1935/live', // the iOS Simulator shares the host's network
-});
+// Cloudflare Stream's RTMPS ingest. Create a live input in the Cloudflare dashboard
+// (Images & Stream -> Live inputs) and paste its RTMPS key into the second field.
+// For SRT, paste the input's whole srt:// URL into the first field instead.
+const DEFAULT_URL = 'rtmps://live.cloudflare.com:443/live';
 
 export default function App() {
   const device = useCameraDevice('back');
@@ -52,7 +51,7 @@ export default function App() {
 
   const [hasPermission, setHasPermission] = useState(false);
   const [url, setUrl] = useState(DEFAULT_URL);
-  const [streamKey, setStreamKey] = useState('test');
+  const [streamKey, setStreamKey] = useState('');
   const [state, setState] = useState<LivePublisherState>('idle');
   const [message, setMessage] = useState('');
   const publisherRef = useRef<LivePublisher | null>(null);
@@ -145,7 +144,7 @@ export default function App() {
           autoCorrect={false}
           returnKeyType="done"
           onSubmitEditing={Keyboard.dismiss}
-          placeholder="Stream key (RTMP only, leave empty for SRT)"
+          placeholder="Stream key (RTMPS key; leave empty for SRT)"
           placeholderTextColor="#888"
         />
         <View style={styles.row}>
