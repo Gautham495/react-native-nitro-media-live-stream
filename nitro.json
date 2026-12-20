@@ -1,0 +1,23 @@
+{
+  "cxxNamespace": ["nitromedialivestream"],
+  "ios": {
+    "iosModuleName": "NitroMediaLiveStream"
+  },
+  "android": {
+    "androidNamespace": ["nitromedialivestream"],
+    "androidCxxLibName": "nitromedialivestream"
+  },
+  "autolinking": {
+    "NitroMediaLiveStream": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "NitroMediaLiveStream"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "NitroMediaLiveStream"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules"]
+}
