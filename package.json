@@ -1,7 +1,7 @@
 {
   "name": "react-native-nitro-media-live-stream",
   "version": "1.0.0",
-  "description": "TBD",
+  "description": "RTMP and SRT live streaming for react-native-vision-camera, on the capture pipeline of react-native-nitro-vision-camera-anvil.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
   "exports": {
@@ -86,6 +86,7 @@
     "react-native": "0.88.0",
     "react-native-builder-bob": "^0.44.1",
     "react-native-nitro-modules": "^0.37.2",
+    "react-native-vision-camera": "5.2.5",
     "release-it": "^21.1.1",
     "turbo": "^2.11.10",
     "typescript": "^6.0.3"
@@ -93,7 +94,7 @@
   "peerDependencies": {
     "react": "*",
     "react-native": "*",
-    "react-native-nitro-modules": "^0.37.2"
+    "react-native-vision-camera": ">=5.2.1"
   },
   "workspaces": [
     "example"

@@ -11,11 +11,10 @@ import type { LiveListenerSubscription } from '../types/LiveListenerSubscription
  *
  * Create one with `MediaLiveStream.createPublisher(output, config)`.
  */
-export interface LivePublisher
-  extends HybridObject<{
-    ios: 'swift';
-    android: 'kotlin';
-  }> {
+export interface LivePublisher extends HybridObject<{
+  ios: 'swift';
+  android: 'kotlin';
+}> {
   /**
    * Current lifecycle state.
    */

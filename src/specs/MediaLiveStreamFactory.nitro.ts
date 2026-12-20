@@ -7,11 +7,10 @@ import type { LivePublisherConfig } from '../types/LivePublisherConfig';
  * Root object of `react-native-nitro-media-live-stream`. Exported from the package as
  * `MediaLiveStream`.
  */
-export interface MediaLiveStreamFactory
-  extends HybridObject<{
-    ios: 'swift';
-    android: 'kotlin';
-  }> {
+export interface MediaLiveStreamFactory extends HybridObject<{
+  ios: 'swift';
+  android: 'kotlin';
+}> {
   /**
    * Creates a publisher on an Anvil camera output.
    *
